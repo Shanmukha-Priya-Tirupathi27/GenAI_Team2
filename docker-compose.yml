@@ -11,6 +11,14 @@ services:
     networks:
       - ai_tutor_network
     restart: unless-stopped
+  mongodb:
+    image: mongo:6
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: unless-stopped
 
   # Neo4j Graph DB Service
   neo4j:
@@ -130,6 +138,7 @@ services:
 
 volumes:
   qdrant_data:
+  mongodb_data:
   neo4j_data:
   neo4j_logs:
   redis_data:
@@ -140,4 +149,5 @@ volumes:
 networks:
   ai_tutor_network:
     driver: bridge
+
 
